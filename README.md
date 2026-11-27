@@ -80,7 +80,10 @@ Install steps for both are under [Getting started](#getting-started). `WiFi`, `W
 5. **Create your credentials file**: copy `secrets.h.example` to `secrets.h` in the same folder and fill
    in your Wi‑Fi SSID/password, an OTA hostname and an OTA password. `secrets.h` is git-ignored.
 6. **Open** `leds_3x70neonLED_rpico.ino` in the Arduino IDE.
-7. Select **Tools → Board → Raspberry Pi Pico/RP2040/RP2350 → Raspberry Pi Pico W**.
+7. Select **Tools → Board → Raspberry Pi Pico/RP2040/RP2350 → Raspberry Pi Pico W**, then
+   **Tools → Flash Size → 2MB (Sketch: 1MB, FS: 1MB)**.
+   > The Flash Size setting is stored in the IDE, not in the sketch, so check it on every new PC. OTA
+   > uploads stage the new firmware in the 1 MB file-system area; with "no FS" or a smaller FS they fail.
 8. **First upload over USB**: unplug the buck converter from the Pico W and connect it to your computer
    instead (the Pico W has only one USB port). Hold BOOTSEL while plugging in if no COM port appears, then
    click *Upload*.
